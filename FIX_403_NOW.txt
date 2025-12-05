@@ -1,0 +1,68 @@
+═══════════════════════════════════════════════════════════════
+  FIX 403 ERROR - COPY AND PASTE THESE COMMANDS
+═══════════════════════════════════════════════════════════════
+
+STEP 1: Open MySQL and Run These Commands
+───────────────────────────────────────────────────────────────
+
+mysql -u root -p
+
+USE encryption_db;
+SELECT username, role FROM users;
+
+(Find your username in the list)
+
+UPDATE users SET role = 'ADMIN' WHERE username = 'YOUR_USERNAME_HERE';
+SELECT username, role FROM users WHERE username = 'YOUR_USERNAME_HERE';
+
+(Should show: role = 'ADMIN')
+
+exit;
+
+
+STEP 2: Clear Browser Storage
+───────────────────────────────────────────────────────────────
+
+1. Open browser
+2. Press F12 (Developer Tools)
+3. Go to Console tab
+4. Copy and paste this:
+
+localStorage.clear(); sessionStorage.clear(); console.log('✅ Storage cleared!');
+
+5. Close ALL browser windows completely
+
+
+STEP 3: Login Again
+───────────────────────────────────────────────────────────────
+
+1. Open browser again
+2. Go to http://localhost:3000
+3. Click Login
+4. Enter your username and password
+5. Click Login
+
+Now admin panel should work!
+
+
+═══════════════════════════════════════════════════════════════
+  IF USING DEFAULT ADMIN ACCOUNT
+═══════════════════════════════════════════════════════════════
+
+mysql -u root -p
+
+USE encryption_db;
+UPDATE users SET role = 'ADMIN' WHERE username = 'admin';
+SELECT username, role FROM users WHERE username = 'admin';
+
+exit;
+
+Then:
+1. Clear browser storage (F12 → Console → localStorage.clear())
+2. Close browser completely
+3. Login with:
+   Username: admin
+   Password: admin123
+
+═══════════════════════════════════════════════════════════════
+
